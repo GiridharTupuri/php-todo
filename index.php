@@ -52,14 +52,14 @@ $todos = $_SESSION['todos'];
 
         <!-- Add Todo Form -->
         <form method="POST" class="add-todo-form">
-            <input type="text" name="todo_text" placeholder="Enter a new todo..." required>
-            <button type="submit" name="add_todo">Add Todo</button>
+            <input type="text" name="todo_text" placeholder="What needs to be done?" required maxlength="255">
+            <button type="submit" name="add_todo">✨ Add Todo</button>
         </form>
 
         <!-- Todo List -->
         <div class="todo-list">
             <?php if (empty($todos)) : ?>
-                <p class="no-todos">No todos yet. Add one above!</p>
+                <p class="no-todos">🎯 No todos yet. Add one above to get started!</p>
             <?php else : ?>
                 <?php foreach ($todos as $todo) : ?>
                     <div class="todo-item <?php echo $todo['completed'] ? 'completed' : ''; ?>">
@@ -71,13 +71,13 @@ $todos = $_SESSION['todos'];
                             <form method="POST" style="display: inline;">
                                 <input type="hidden" name="todo_id" value="<?php echo $todo['id']; ?>">
                                 <button type="submit" name="toggle_todo" class="toggle-btn">
-                                    <?php echo $todo['completed'] ? 'Undo' : 'Complete'; ?>
+                                    <?php echo $todo['completed'] ? '↩️ Undo' : '✅ Complete'; ?>
                                 </button>
                             </form>
                             <form method="POST" style="display: inline;">
                                 <input type="hidden" name="todo_id" value="<?php echo $todo['id']; ?>">
                                 <button type="submit" name="delete_todo" class="delete-btn"
-                                        onclick="return confirm('Are you sure?')">Delete</button>
+                                        onclick="return confirm('Are you sure you want to delete this todo?')">🗑️ Delete</button>
                             </form>
                         </div>
                     </div>
